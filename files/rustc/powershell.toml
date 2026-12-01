@@ -1,0 +1,11 @@
+[[files]]
+name = "rustc/powershell-7.7.0-1.azl4.x86_64.rpm"
+sha256 = "fb345a07bc92a366a84cc8466376cd61f06678b8b48fc99229b1b1e40744eb55"
+source = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell-7.7.0-1.azl4.x86_64.rpm"
+license = "MIT"
+
+[[files]]
+name = "rustc/powershell_7.7.0-1.deb_amd64.deb"
+sha256 = "becb565095ba0569e1b6d18055ce1114a426523145e6e5ac856928f6b9b013c4"
+source = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell_7.7.0-1.deb_amd64.deb"
+license = "MIT"
