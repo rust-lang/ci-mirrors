@@ -1,5 +1,5 @@
 use crate::downloader::Downloader;
-use crate::manifest::{ManifestFileManaged, load_manifests};
+use crate::manifest::{ManifestFileManaged, load_manifests, validate_source};
 use crate::storage::{CdnReader, FileStatus, S3Storage, Storage};
 use crate::utils::to_hex;
 use anyhow::Error;
@@ -49,7 +49,7 @@ struct UploadArgs {
 
 #[derive(Debug, Parser)]
 struct AddFileArgs {
-    /// URL that should be mirrored.
+    /// HTTPS URL that should be mirrored.
     url: Url,
     /// Path under which the file should be available on the CDN.
     #[arg(long)]
@@ -159,6 +159,7 @@ async fn upload(args: UploadArgs) -> anyhow::Result<()> {
 async fn add_file(args: AddFileArgs) -> anyhow::Result<()> {
     use std::io::Write;
 
+    validate_source(&args.url)?;
     let hash = Downloader::new()?.get_file_hash(&args.url).await?;
 
     let file_existed = args.toml_file.is_file();

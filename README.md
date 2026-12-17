@@ -20,7 +20,7 @@ the TOML files in the `files/` directory. Each entry has the following schema:
   slashes to define an hierarchy, for example prefixing the name of the file
   with the repository that uses it.
 
-* **`source`**: the URL of the original file to mirror. The tooling will
+* **`source`**: the HTTPS URL of the original file to mirror. The tooling will
   download the file from there automatically, so make sure no user interaction
   nor JavaScript is required to start the download. Redirects are followed.
 
