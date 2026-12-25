@@ -1,4 +1,4 @@
-use anyhow::{Context, Error};
+use anyhow::{Context, Error, ensure};
 use reqwest::Url;
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -36,6 +36,11 @@ struct LocationCache {
     seen_urls: HashMap<Url, BTreeSet<Location>>,
     seen_hashes: HashMap<String, BTreeSet<Location>>,
     seen_paths: HashMap<String, BTreeSet<Location>>,
+}
+
+pub(crate) fn validate_source(url: &Url) -> Result<(), Error> {
+    ensure!(url.scheme() == "https", "Source URL must use HTTPS");
+    Ok(())
 }
 
 /// Returns (files, found errors).
@@ -152,6 +157,10 @@ pub(crate) fn load_manifests(load_from: &Path) -> Result<(Vec<MirrorFile>, Vec<S
                                     }
                                 }
                             }
+                        }
+                        if let Err(err) = validate_source(source) {
+                            errors.push(format!("{err}: {source} ({})", path.display()));
+                            continue;
                         }
                     }
                     result.push(mirror_file);
