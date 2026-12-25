@@ -312,3 +312,9 @@ sha256 = "ded590cae2c72042c61178632906bef62d635fa20d45f8b22110a2241f430960"
 source = "https://github.com/mozilla/sccache/releases/download/v0.16.0/sccache-v0.16.0-aarch64-apple-darwin.tar.gz"
 license = "Apache License v2.0"
 rename-from = "sccache-v0.16.0-aarch64-apple-darwin.tar.gz"
+
+[[files]]
+name = "rustc/sccache-v0.10.0-aarch64-apple-darwin.tar.gz"
+sha256 = "5aba39252e2efa26bd76144f87ac59787d60fe567ab785e27e2a8c8190892eac"
+source = "https://github.com/mozilla/sccache/releases/download/v0.10.0/sccache-v0.10.0-aarch64-apple-darwin.tar.gz"
+license = "Apache-2.0"
