@@ -214,3 +214,9 @@ legacy = true
 name = "rustc/wix311-binaries.zip"
 sha256 = "37f0a533b0978a454efb5dc3bd3598becf9660aaf4287e55bf68ca6b527d051d"
 legacy = true
+
+[[files]]
+name = "rustc/zlib-1.4.tar.gz"
+sha256 = "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+source = "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz"
+license = "Zlib"
